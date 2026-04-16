@@ -30,6 +30,10 @@ pnpm-debug.log*
 .env.test.local
 .env.production.local
 
+# local sqlite database
+prisma/*.db
+prisma/*.db-journal
+
 # vercel
 .vercel
 
