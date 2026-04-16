@@ -1,0 +1,105 @@
+.appointment-list-page {
+  min-height: 100vh;
+  padding: 20rpx 24rpx 40rpx;
+  box-sizing: border-box;
+  background: #fff9f5;
+}
+
+.appointment-list-page__tabs {
+  display: flex;
+  gap: 12rpx;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 12rpx;
+}
+
+.appointment-list-page__tab-item {
+  flex-shrink: 0;
+  padding: 10rpx 22rpx;
+  border-radius: 30rpx;
+  background: #ffe9df;
+  color: #9b6f5b;
+  font-size: 24rpx;
+}
+
+.appointment-list-page__tab-item.is-active {
+  background: #ff8c69;
+  color: #ffffff;
+  box-shadow: 0 8rpx 18rpx rgba(255, 140, 105, 0.22);
+}
+
+.appointment-list-page__list {
+  margin-top: 14rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.appointment-list-page__empty {
+  margin-top: 180rpx;
+  text-align: center;
+  color: #ba9a8b;
+  font-size: 26rpx;
+}
+
+.appointment-list-page__status {
+  display: block;
+  margin-top: 22rpx;
+  text-align: center;
+  color: #c0a092;
+  font-size: 24rpx;
+}
+
+.appointment-card {
+  display: flex;
+  gap: 18rpx;
+  align-items: center;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fff6f1 100%);
+  box-shadow: 0 8rpx 22rpx rgba(255, 140, 105, 0.14);
+}
+
+.appointment-card__avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #ffe7dc;
+  flex-shrink: 0;
+}
+
+.appointment-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.appointment-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.appointment-card__name {
+  max-width: 330rpx;
+  color: #5a4035;
+  font-size: 30rpx;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.appointment-card__datetime {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a6a5d;
+  font-size: 24rpx;
+}
+
+.appointment-card__fee {
+  display: block;
+  margin-top: 6rpx;
+  color: #e66a43;
+  font-size: 24rpx;
+  font-weight: 600;
+}

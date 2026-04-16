@@ -1,0 +1,134 @@
+.appointment-detail-page {
+  min-height: 100vh;
+  background: #fff9f5;
+  padding: 22rpx 24rpx 170rpx;
+  box-sizing: border-box;
+}
+
+.appointment-detail-page__section {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 140, 105, 0.12);
+}
+
+.appointment-detail-page__title {
+  display: block;
+  margin-bottom: 14rpx;
+  color: #5f473c;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.appointment-detail-page__status-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.appointment-detail-page__status-text {
+  color: #7f6559;
+  font-size: 26rpx;
+}
+
+.appointment-detail-page__counselor-card {
+  display: flex;
+  gap: 18rpx;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.appointment-detail-page__avatar {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  background: #ffe7dc;
+}
+
+.appointment-detail-page__counselor-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.appointment-detail-page__name {
+  color: #5a4035;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.appointment-detail-page__subtitle {
+  margin-top: 8rpx;
+  color: #8f7366;
+  font-size: 25rpx;
+}
+
+.appointment-detail-page__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  padding: 10rpx 0;
+}
+
+.appointment-detail-page__label {
+  color: #8f7366;
+  font-size: 26rpx;
+}
+
+.appointment-detail-page__value {
+  color: #5c4439;
+  font-size: 26rpx;
+  text-align: right;
+}
+
+.appointment-detail-page__price {
+  color: #e66a43;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.appointment-detail-page__payment {
+  color: #d97706;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.appointment-detail-page__payment.is-paid {
+  color: #0e9f6e;
+}
+
+.appointment-detail-page__note {
+  color: #755d52;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.appointment-detail-page__cancel-reason {
+  display: block;
+  margin-top: 12rpx;
+  color: #8f7366;
+  font-size: 24rpx;
+}
+
+.appointment-detail-page__cancel-btn {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 34rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: #ff8c69;
+  box-shadow: 0 12rpx 24rpx rgba(255, 140, 105, 0.28);
+}
+
+.appointment-detail-page__cancel-btn.is-disabled {
+  background: #f0ddd4;
+  color: #bb9d8f;
+  box-shadow: none;
+}

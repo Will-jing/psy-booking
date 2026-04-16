@@ -1,0 +1,219 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  VISITOR
+  COUNSELOR
+  ADMIN
+}
+
+enum CounselorStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ScheduleStatus {
+  AVAILABLE
+  BOOKED
+  BLOCKED
+}
+
+enum RoomStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum BillStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  TRANSFER
+  OTHER
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  phone         String?   @unique
+  email         String?   @unique
+  avatar        String?
+  wechatOpenId  String?   @unique
+  role          Role      @default(VISITOR)
+  passwordHash  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  counselorProfile Counselor?
+  appointments     Appointment[] @relation("VisitorAppointments")
+
+  @@index([role])
+  @@map("users")
+}
+
+model Counselor {
+  id              String          @id @default(cuid())
+  userId          String          @unique
+  title           String
+  specialty       String
+  bio             String
+  pricePerSession Int
+  status          CounselorStatus @default(ACTIVE)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schedules    Schedule[]
+  appointments Appointment[]
+
+  @@index([status])
+  @@map("counselors")
+}
+
+model Schedule {
+  id          String         @id @default(cuid())
+  counselorId String
+  date        String
+  startTime   String
+  endTime     String
+  status      ScheduleStatus @default(AVAILABLE)
+  createdAt   DateTime       @default(now())
+
+  counselor   Counselor     @relation(fields: [counselorId], references: [id], onDelete: Cascade)
+  appointment Appointment?
+
+  @@unique([counselorId, date, startTime])
+  @@index([counselorId, date])
+  @@index([status])
+  @@map("schedules")
+}
+
+model Room {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  location  String
+  capacity  Int        @default(2)
+  equipment String?
+  status    RoomStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+
+  appointments Appointment[]
+
+  @@index([status])
+  @@map("rooms")
+}
+
+model Appointment {
+  id              String            @id @default(cuid())
+  visitorId       String
+  counselorId     String
+  scheduleId      String            @unique
+  roomId          String?
+  appointmentTime DateTime
+  duration        Int               @default(50)
+  status          AppointmentStatus @default(PENDING)
+  notes           String?
+  cancelReason    String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  visitor   User      @relation("VisitorAppointments", fields: [visitorId], references: [id])
+  counselor Counselor @relation(fields: [counselorId], references: [id])
+  schedule  Schedule  @relation(fields: [scheduleId], references: [id])
+  room      Room?     @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  bill      Bill?
+
+  @@index([visitorId])
+  @@index([counselorId])
+  @@index([status])
+  @@index([appointmentTime])
+  @@map("appointments")
+}
+
+model Bill {
+  id            String         @id @default(cuid())
+  appointmentId String         @unique
+  amount        Int
+  status        BillStatus     @default(UNPAID)
+  paymentMethod PaymentMethod?
+  paidAt        DateTime?
+  notes         String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@index([paidAt])
+  @@map("bills")
+}
+
+model ScriptCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  templates ScriptTemplate[]
+
+  @@index([sortOrder])
+  @@map("script_categories")
+}
+
+model ScriptTemplate {
+  id          String   @id @default(cuid())
+  categoryId  String
+  title       String
+  content     String
+  tags        String   @default("[]")
+  viewCount   Int      @default(0)
+  useCount    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category ScriptCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  nodes    ScriptNode[]
+
+  @@index([categoryId])
+  @@index([viewCount])
+  @@index([useCount])
+  @@map("script_templates")
+}
+
+model ScriptNode {
+  id         String   @id @default(cuid())
+  templateId String
+  parentId   String?
+  trigger    String
+  response   String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  template ScriptTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  parent   ScriptNode?    @relation("NodeTree", fields: [parentId], references: [id])
+  children ScriptNode[]   @relation("NodeTree")
+
+  @@index([templateId])
+  @@index([parentId])
+  @@index([templateId, sortOrder])
+  @@map("script_nodes")
+}

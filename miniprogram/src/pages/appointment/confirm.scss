@@ -1,0 +1,89 @@
+.appointment-confirm-page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 170rpx;
+  box-sizing: border-box;
+  background: #fff9f5;
+}
+
+.appointment-confirm-page__card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 140, 105, 0.12);
+  margin-bottom: 18rpx;
+}
+
+.appointment-confirm-page__title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5c4439;
+  margin-bottom: 16rpx;
+}
+
+.appointment-confirm-page__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.appointment-confirm-page__label {
+  color: #8f7366;
+  font-size: 26rpx;
+}
+
+.appointment-confirm-page__value {
+  color: #5c4439;
+  font-size: 27rpx;
+  max-width: 440rpx;
+  text-align: right;
+}
+
+.appointment-confirm-page__value.price {
+  color: #ff7a4f;
+  font-weight: 600;
+}
+
+.appointment-confirm-page__input-row {
+  margin-top: 14rpx;
+}
+
+.appointment-confirm-page__input-label {
+  display: block;
+  font-size: 24rpx;
+  color: #8f7366;
+  margin-bottom: 8rpx;
+}
+
+.appointment-confirm-page__input {
+  height: 78rpx;
+  border: 2rpx solid #ffd7c8;
+  border-radius: 16rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  background: #fffdfb;
+}
+
+.appointment-confirm-page__submit {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 34rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background: #ff8c69;
+  border-radius: 44rpx;
+  box-shadow: 0 10rpx 24rpx rgba(255, 140, 105, 0.3);
+}
+
+.appointment-confirm-page__submit.is-disabled {
+  background: #f3d8cd;
+  color: #be9f91;
+  box-shadow: none;
+}

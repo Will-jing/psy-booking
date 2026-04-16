@@ -1,0 +1,146 @@
+.index-page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 40rpx;
+  background: #fff9f5;
+  box-sizing: border-box;
+}
+
+.index-page__search-box {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.index-page__search-input {
+  flex: 1;
+  height: 76rpx;
+  background: #ffffff;
+  border: 2rpx solid #ffd5c6;
+  border-radius: 40rpx;
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.index-page__search-btn {
+  width: 132rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 40rpx;
+  background: #ff8c69;
+  color: #ffffff;
+  font-size: 28rpx;
+  box-shadow: 0 8rpx 18rpx rgba(255, 140, 105, 0.3);
+}
+
+.index-page__tag-scroll {
+  width: 100%;
+  margin-bottom: 20rpx;
+  white-space: nowrap;
+}
+
+.index-page__tag-list {
+  display: inline-flex;
+  gap: 14rpx;
+  padding-right: 16rpx;
+}
+
+.index-page__tag-item {
+  height: 58rpx;
+  line-height: 58rpx;
+  padding: 0 24rpx;
+  border-radius: 30rpx;
+  background: #ffe8de;
+  color: #9b6f5b;
+  font-size: 24rpx;
+}
+
+.index-page__tag-item.is-active {
+  background: #ff8c69;
+  color: #ffffff;
+}
+
+.index-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.index-page__empty {
+  margin-top: 140rpx;
+  text-align: center;
+  color: #ba9a8b;
+  font-size: 26rpx;
+}
+
+.index-page__status {
+  margin-top: 24rpx;
+  display: block;
+  text-align: center;
+  color: #c0a092;
+  font-size: 24rpx;
+}
+
+.counselor-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 22rpx rgba(255, 140, 105, 0.14);
+  padding: 22rpx;
+}
+
+.counselor-card__avatar {
+  width: 116rpx;
+  height: 116rpx;
+  border-radius: 50%;
+  background: #ffe5d9;
+  flex-shrink: 0;
+}
+
+.counselor-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.counselor-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.counselor-card__name {
+  color: #5a4035;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.counselor-card__price {
+  color: #ff7a4f;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.counselor-card__title {
+  color: #87695e;
+  font-size: 25rpx;
+  margin-bottom: 12rpx;
+}
+
+.counselor-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.counselor-card__tag {
+  background: #fff1ea;
+  color: #b07a64;
+  font-size: 22rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 18rpx;
+}
